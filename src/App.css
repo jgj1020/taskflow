@@ -1,0 +1,154 @@
+/* 배경 */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #a8d6ff, #e0c3fc);
+  font-family: "Pretendard", sans-serif;
+  color: #222; /* 🔥 글씨 무조건 보이게 */
+}
+
+/* 가운데 정렬 */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* 카드 */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+
+  color: #222; /* 🔥 핵심: 카드 안 글씨 검정 */
+  
+  /* 🔥 스와이프 등장 */
+  animation: slideIn 0.5s ease;
+}
+
+/* 👉 오른쪽 → 등장 */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 👉 뒤로가기 느낌 */
+.slide-back {
+  animation: slideBack 0.4s ease;
+}
+
+@keyframes slideBack {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 제목 */
+h1, h2 {
+  color: #2c3e50; /* 🔥 진하게 */
+}
+
+/* 입력 */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #f1f3f5;
+  color: #000; /* 🔥 입력 글씨 검정 */
+  transition: 0.2s;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 2px #6c5ce7;
+}
+
+/* 버튼 */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(45deg, #3498db, #6c5ce7);
+  transition: 0.2s;
+}
+
+/* hover */
+button:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* 클릭 */
+button:active {
+  transform: scale(0.95);
+}
+
+/* 카테고리 색 */
+.love {
+  background: linear-gradient(45deg, #ff6b6b, #ff8787);
+}
+.money {
+  background: linear-gradient(45deg, #51cf66, #94d82d);
+}
+.future {
+  background: linear-gradient(45deg, #845ef7, #9775fa);
+}
+
+/* 결과 */
+.result {
+  font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.6;
+  color: #222;
+
+  /* 🔥 등장 애니메이션 */
+  animation: fadeText 0.8s ease;
+}
+
+@keyframes fadeText {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 로딩 */
+.loading {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
